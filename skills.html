@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7ff;
+    }
+
+    /* Menu Button */
+    .menu-btn {
+      font-size: 26px;
+      cursor: pointer;
+      padding: 10px 14px;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1001;
+      background: white;
+      border-radius: 6px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: white;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 18px;
+      color: darkblue;
+      display: block;
+    }
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #001f5c, #003399);
+      color: white;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    /* Content */
+    .content {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      color: darkblue;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    /* Skill List */
+    .skill-item {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    /* Progress Bars */
+    .progress {
+      background: #e0e6ff;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 12px;
+      margin-top: 5px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #001f5c, #003399);
+      border-radius: 20px;
+    }
+
+  </style>
+</head>
+
+<body onclick="closeNavOnOutside(event)">
+
+  <!-- Menu Button -->
+  <div class="menu-btn" onclick="toggleNav(event)">&#9776;</div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="skills.html">Skills</a>
+    <a href="project.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>My Skills</h1>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Core Skills -->
+    <div class="box">
+      <h2>Core Skills</h2>
+      <div class="skill-item">✔ Electronics</div>
+      <div class="skill-item">✔ IoT</div>
+      <div class="skill-item">✔ Prototyping</div>
+      <div class="skill-item">✔ Basic HTML (Web Development)</div>
+      <div class="skill-item">✔ Artificial Intelligence (AI)</div>
+      <div class="skill-item">✔ Python Programming</div>
+    </div>
+
+    <!-- Coding Skills with Progress Bars -->
+    <div class="box">
+      <h2>Coding Skills</h2>
+
+      <div class="skill-item">C Language</div>
+      <div class="progress">
+        <div class="progress-bar" style="width: 60%;"></div>
+      </div>
+
+      <div class="skill-item">Python</div>
+      <div class="progress">
+        <div class="progress-bar" style="width: 80%;"></div>
+      </div>
+
+      <div class="skill-item">HTML</div>
+      <div class="progress">
+        <div class="progress-bar" style="width: 40%;"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script>
+    function toggleNav(event) {
+      event.stopPropagation();
+      let sidebar = document.getElementById("sidebar");
+      sidebar.style.width = sidebar.style.width === "250px" ? "0" : "250px";
+    }
+
+    function closeNavOnOutside(event) {
+      let sidebar = document.getElementById("sidebar");
+      if (!sidebar.contains(event.target) && !event.target.classList.contains("menu-btn")) {
+        sidebar.style.width = "0";
+      }
+    }
+  </script>
+
+</body>
+</html>

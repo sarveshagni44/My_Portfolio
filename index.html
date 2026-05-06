@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: white;
+    }
+
+    /* Menu Button */
+    .menu-btn {
+      font-size: 26px;
+      cursor: pointer;
+      padding: 10px 14px;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1001;
+      background: white;
+      border-radius: 6px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: white;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 18px;
+      color: darkblue;
+      display: block;
+    }
+
+    .sidebar a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 20px 20px;
+      gap: 30px;
+      flex-wrap: wrap;
+      text-align: center;
+      background: linear-gradient(135deg, #001f5c, #003399);
+      color: white;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      color: white;
+      font-size: 28px;
+    }
+
+    .header-text h3 {
+      margin: 5px 0;
+      color: #e0e6ff;
+      font-weight: normal;
+      font-size: 16px;
+    }
+
+    /* Content */
+    .content {
+      padding: 20px;
+      color: darkblue;
+      line-height: 1.6;
+      text-align: justify;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .box {
+      border: 1px solid darkblue;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        padding-top: 80px;
+      }
+
+      .header img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .header-text h1 {
+        font-size: 22px;
+      }
+
+      .header-text h3 {
+        font-size: 14px;
+      }
+
+      .sidebar a {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-btn {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: 15px;
+      }
+
+      .box {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body onclick="closeNavOnOutside(event)">
+
+  <div class="menu-btn" onclick="toggleNav(event)">&#9776;</div>
+
+  <div id="sidebar" class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="About.html">About Me</a>
+    <a href="skills.html">Skills</a>
+    <a href="project.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contacts</a>
+  </div>
+
+  <div class="header">
+    <img src="Sarvesh img.jpeg" alt="My Photo">
+    <div class="header-text">
+      <h1>Sarvesh Nishikant Agnihotri</h1>
+      <h3>| Electronics & Telecommunication Engineering Student |</h3>
+      <h3>| Building smart electronics and IoT system projects |</h3>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section">
+      <div class="box">
+        <p>
+          I am an enthusiastic Electronics and Telecommunication Engineering student with a strong passion for designing and developing innovative electronic systems. My interests lie in embedded systems, IoT applications, and smart automation technologies.
+        </p>
+        <p>
+          I enjoy building practical projects that combine both hardware and software to solve real-world problems. I continuously improve my skills by exploring new technologies and tools.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Highlights</h2>
+      <div class="box">
+        <p>✔ IoT and embedded systems enthusiast</p>
+        <p>✔ Hands-on project experience</p>
+        <p>✔ Innovative problem-solving mindset</p>
+        <p>✔ Quick learner</p>
+        <p>✔ Tech enthusiast</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Goals</h2>
+      <div class="box">
+        <p>
+          My goal is to become a skilled electronics engineer working on smart systems, automation, and IoT-based solutions that improve everyday life.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav(event) {
+      event.stopPropagation();
+      let sidebar = document.getElementById("sidebar");
+      sidebar.style.width = sidebar.style.width === "250px" ? "0" : "250px";
+    }
+
+    function closeNavOnOutside(event) {
+      let sidebar = document.getElementById("sidebar");
+      if (!sidebar.contains(event.target) && !event.target.classList.contains("menu-btn")) {
+        sidebar.style.width = "0";
+      }
+    }
+  </script>
+
+</body>
+</html>
